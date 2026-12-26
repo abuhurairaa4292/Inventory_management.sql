@@ -63,3 +63,89 @@ QUANTITYSOLD INT,
 FOREIGN KEY (PRODUCTID) REFERENCES PRODUCTS(PRODUCTID) );
 
 DESC PRODUCTS;
+
+-- Q9. Display all tables.
+SHOW TABLES;
+
+-- Q10. Insert records into SUPPLIERS.
+INSERT INTO SUPPLIERS
+(SUPPLIERID, SUPPLIERNAME, CITY, PHONE)
+VALUES
+(101, 'Reliance Traders', 'Mumbai', '9910053988'),
+(102, 'Shree Enterprises', 'Pune',  '9849652543'),
+(103, 'Mahavir Distributors', 'Nashik', '8291645470'),
+(104, 'National Suppliers', 'Thane', '9876543213'),
+(105, 'Om Sai Traders', 'Delhi', '8948967250');
+
+SELECT* FROM SUPPLIERS;
+
+-- Q11. Insert records into CATEGORIES.
+INSERT INTO CATEGORIES
+(CATEGORYID, CATEGORYNAME)
+VALUES
+(1, 'Electronucs'),
+(2, 'clothing'),
+(3, 'Furniture'),
+(4, 'Groceries'),
+(5, 'Stationery');
+
+-- Q12. Insert records into PRODUCTS.
+
+INSERT INTO PRODUCTS
+(PRODUCTID, PRODUCTNAME, CATEGORYID, SUPPLIERID,
+PURCHASEPRICE, SELLINGPRICE, STOCKQUANTITY)
+VALUES
+(201, 'Laptop', 1, 101, 35000, 42000, 20),
+(202, 'Mobile', 1, 102, 12000, 15000, 30),
+(203, 'Headphones', 1, 103, 800, 1200, 50),
+(204, 'T-Shirt', 2, 104, 300, 500, 40),
+(205, 'Jeans', 2, 105, 700, 1000, 25),
+(206, 'Office Chair', 3, 101, 2500, 3500, 15),
+(207, 'Notebook', 5, 102, 30, 50, 100),
+(208, 'Pen', 5, 103, 5, 10, 200),
+(209, 'Rice', 4, 104, 40, 55, 80),
+(210, 'Sugar', 4, 105, 35, 45, 60);
+
+desc Purchases;
+
+-- Q13. Insert records into PURCHASES.
+INSERT INTO PURCHASES
+(PURCHASEID, SUPPLIERID, PURCHASEDATE)
+VALUES
+(301, 101, '2026-11-01'),
+(302, 102, '2026-11-03'),
+(303, 103, '2026-11-05'),
+(304, 104, '2026-11-07'),
+(305, 105, '2026-11-10');
+
+
+-- Q14. Insert records into PURCHASEDETAILS.
+INSERT INTO PURCHASEDETAILS
+(PURCHASEDETAILID, PURCHASEID, PRODUCTID, QUANTITY)
+VALUES
+(401, 301, 201, 5),
+(402, 301, 202, 10),
+(403, 302, 203, 15),
+(404, 302, 204, 8),
+(405, 303, 205, 12),
+(406, 303, 206, 4),
+(407, 304, 207, 20),
+(408, 304, 208, 30),
+(409, 305, 209, 25),
+(410, 305, 210, 18);
+
+-- Q15. Insert records into SALES.
+INSERT INTO SALES
+(SALEID, PRODUCTID, SALEDATE, QUANTITYSOLD)
+VALUES
+(501, 201, '2026-11-15', 2),
+(502, 202, '2026-11-16', 3),
+(503, 203, '2026-11-17', 5),
+(504, 204, '2026-11-18', 4),
+(505, 205, '2026-11-19', 2),
+(506, 206, '2026-11-20', 3),
+(507, 207, '2026-11-21', 10),
+(508, 208, '2026-11-22', 15),
+(509, 209, '2026-11-23', 8),
+(510, 210, '2026-11-24', 6);
+
