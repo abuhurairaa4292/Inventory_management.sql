@@ -89,6 +89,8 @@ VALUES
 (4, 'Groceries'),
 (5, 'Stationery');
 
+SELECT * FROM CATEGORIES;
+
 -- Q12. Insert records into PRODUCTS.
 
 INSERT INTO PRODUCTS
@@ -148,4 +150,152 @@ VALUES
 (508, 208, '2026-11-22', 15),
 (509, 209, '2026-11-23', 8),
 (510, 210, '2026-11-24', 6);
+
+-- Q16. Display all records from PRODUCTS.
+SELECT* FROM PRODUCTS;
+
+-- Q17. Display all records from SUPPLIERS.
+SELECT* FROM SUPPLIERS;
+
+-- Q18. Display all records from CATEGORIES.
+SELECT* FROM CATEGORIES;
+
+
+-- Q19. Display all records from PURCHASES.
+SELECT* FROM PURCHASES;
+
+-- Q20. Display all records from PURCHASEDETAILS.
+SELECT* FROM PURCHASEDETAILS;
+
+-- Q21. Display all records from SALES.
+SELECT*FROM SALES;
+
+-- Q22. Display products having stock quantity less than 20.
+SELECT*
+FROM PRODUCTS
+WHERE STOCKQUANTITY < 20;
+
+-- Q23. Display products having stock quantity greater than 50.
+SELECT*
+FROM PRODUCTS
+WHERE STOCKQUANTITY > 50;
+
+-- Q24. Display products with selling price greater than 1000.
+SELECT*
+FROM PRODUCTS
+WHERE SELLINGPRICE > 1000;
+
+-- Q25. Display products with selling price between 500 and 2000.
+SELECT*
+FROM PRODUCTS
+WHERE SELLINGPRICE BETWEEN 500 AND 2000;
+
+-- Q26. Display products whose name starts with L.
+SELECT*
+FROM PRODUCTS
+WHERE PRODUCTNAME LIKE 'L%';
+
+-- Q27. Display products whose name ends with e.
+SELECT*
+FROM PRODUCTS
+WHERE PRODUCTNAME LIKE '%E';
+
+-- Q28. Count total number of products.
+SELECT COUNT(*) AS TOTAL_PRODUCTS
+FROM PRODUCTS;
+
+-- Q29. Count total number of suppliers.
+SELECT COUNT(*) TOTAL_SUPPLIERS
+FROM SUPPLIERS;
+
+-- Q30. Calculate total stock quantity.
+select SUM(STOCKQUANTITY) AS TOTAL_STOCK
+FROM PRODUCTS;
+	
+-- Q31. Calculate average selling price of products.
+SELECT  AVG(SELLINGPRICE) AS AVERAGE_PRICE
+FROM PRODUCTS;  
+
+-- Q32. Find the maximum selling price.
+SELECT MAX(SELLINGPRICE) AS MAXSIMUM_PRICE
+FROM PRODUCTS;
+
+-- Q33. Find the minimum selling price.
+SELECT MIN(SELLINGPRICE) AS MINIMUM_PRICE
+FROM PRODUCTS;    
+    
+-- Q34. Sort products by selling price from highest to lowest.
+SELECT *
+FROM PRODUCTS
+ORDER BY SELLINGPRICE DESC;
+
+-- Q35. Find the total quantity sold.
+SELECT SUM(QUANTITYSOLD) AS TOTAL_QUANTITY_SOLD
+FROM SALES;
+
+-- Q36. Show product names and their category names.
+SELECT P.PRODUCTNAME, C.CATEGORYNAME
+FROM PRODUCTS P
+INNER JOIN CATEGORIES C
+ON P.CATEGORYID = C.CATEGORYID;
+
+-- Q37. Show supplier names and purchase IDs.
+SELECT S.SUPPLIERNAME, P.PURCHASEID
+FROM SUPPLIERS S
+JOIN PURCHASES P
+ON S.SUPPLIERID = P.SUPPLIERID;
+
+-- Q38. Count products category-wise.
+SELECT C.CATEGORYNAME, COUNT(P.PRODUCTID) AS TOTAL_PRODUCTS
+FROM PRODUCTS P
+JOIN CATEGORIES C
+ON P.CATEGORYID = C.CATEGORYID
+GROUP BY C.CATEGORYNAME;
+
+-- Q39. Calculate total quantity sold product-wise.
+SELECT P.PRODUCTNAME, SUM(S.QUANTITYSOLD) AS TOTAL_SOLD
+FROM PRODUCTS P 
+JOIN SALES S 
+ON P.PRODUCTID = S.PRODUCTID
+GROUP BY P.PRODUCTNAME;
+
+-- Q40. Find total sales amount product-wise.
+SELECT P.PRODUCTNAME, SUM(S.QUANTITYSOLD * P.SELLINGPRICE) AS TOTAL_SALES
+FROM PRODUCTS P
+JOIN SALES S
+ON P.PRODUCTID = S.PRODUCTID
+GROUP BY P.PRODUCTNAME;
+
+-- Q41. Calculate total profit for each product sold.
+SELECT P.PRODUCTNAME,
+       SUM(S.QUANTITYSOLD * (P.SELLINGPRICE - P.PURCHASEPRICE)) AS TOTAL_PROFIT
+FROM PRODUCTS P
+JOIN SALES S
+ON P.PRODUCTID = S.PRODUCTID
+GROUP BY P.PRODUCTNAME;
+
+-- Q42. Find the top 3 best-selling products.
+SELECT P.PRODUCTNAME,
+       SUM(S.QUANTITYSOLD) AS TOTAL_SOLD
+FROM PRODUCTS P
+JOIN SALES S
+ON P.PRODUCTID = S.PRODUCTID
+GROUP BY P.PRODUCTNAME
+ORDER BY TOTAL_SOLD DESC
+LIMIT 3;
+
+-- Q43. Find categories having more than 1 product.
+SELECT CATEGORYID, COUNT(PRODUCTID) AS TOTAL_PRODUCTS
+FROM PRODUCTS 
+GROUP BY CATEGORYID
+HAVING COUNT(PRODUCTID) > 1;
+
+-- Q44. Find products having stock quantity less than 50.
+SELECT  PRODUCTNAME,STOCKQUANTITY
+FROM PRODUCTS
+WHERE STOCKQUANTITY < 50;
+
+-- Q45. Calculate total inventory value.
+SELECT (STOCKQUANTITY * PURCHASEPRICE) AS TOTAL_STOCK_VALUE
+FROM PRODUCTS; 
 
